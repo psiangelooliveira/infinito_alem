@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ao infinito e além</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg1: #313552;
+            --color-bg2: #29235E;
+            --color-accent: #74758A;
+            --color-light: #D8D6E8;
+            --color-white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            background-color: rgba(0, 0, 0, 0.85); /* Fundo preto meio transparente externo */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100dvh;
+            user-select: none;
+            touch-action: none;
+        }
+
+        #game-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            max-width: calc(100dvh * (4/6));
+            max-height: calc(100vw * (6/4));
+            background-color: var(--color-bg1);
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(0,0,0,0.8);
+        }
+
+        #start-screen {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://psiangelooliveira.com.br/wp-content/uploads/2026/05/Elevador-espacial-Ao-infinito-e-alem.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: 100;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #close-btn {
+            position: fixed; /* Fixed para sempre ficar no topo direito da aba */
+            top: 16px;
+            right: 16px;
+            color: var(--color-white);
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            z-index: 150;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+        }
+
+        #stars {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background-color: var(--color-white);
+            border-radius: 50%;
+            box-shadow: 0 0 4px rgba(255,255,255,0.8);
+            animation: twinkle 3s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        #cable {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            transform: translateX(-50%);
+            background-color: var(--color-light);
+            box-shadow: 0 0 10px rgba(216, 214, 232, 0.5);
+            z-index: 10;
+        }
+
+        #astronaut {
+            position: absolute;
+            left: 50%;
+            top: 60%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: auto;
+            z-index: 30;
+            pointer-events: none;
+        }
+
+        .milestone-container {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            z-index: 20;
+            will-change: transform;
+        }
+
+        .milestone-card {
+            background: rgba(41, 35, 94, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--color-accent);
+            border-radius: 1rem;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            width: 280px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            color: var(--color-white);
+        }
+
+        .milestone-left {
+            justify-content: flex-end;
+            transform: translateX(calc(-100% - 20px));
+        }
+
+        .milestone-right {
+            justify-content: flex-start;
+            transform: translateX(20px);
+        }
+
+        .connector {
+            position: absolute;
+            height: 1px;
+            background: var(--color-accent);
+            width: 20px;
+            top: 50%;
+        }
+
+        .connector-left { right: 0; }
+        .connector-right { left: 0; }
+
+        .emoji-icon {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            flex-shrink: 0;
+        }
+        
+        .custom-img-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            flex-shrink: 0;
+        }
+
+        .glass-panel {
+            background: rgba(41, 35, 94, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--color-accent);
+        }
+    </style>
+</head>
+<body>
+
+    <button id="close-btn" onclick="window.close() || alert('Para fechar, feche a aba do navegador.')">✕</button>
+
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen">
+        </div>
+
+        <div id="stars"></div>
+
+        <div id="cable"></div>
+        <img id="astronaut" src="https://psiangelooliveira.com.br/wp-content/uploads/2026/05/Angelo-astronauta.png" alt="Astronauta">
+
+        <div class="absolute top-6 left-6 z-40 glass-panel rounded-xl p-3 md:p-4 text-white shadow-xl">
+            <div class="text-[10px] md:text-xs font-semibold uppercase tracking-widest text-[#D8D6E8] mb-1">Altitude</div>
+            <div id="altitude-display" class="text-xl md:text-3xl font-extrabold tracking-tight">0 m</div>
+        </div>
+
+        <div id="instructions" class="absolute top-1/3 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-40 glass-panel rounded-xl p-4 text-white text-center transition-opacity duration-500 w-3/4 opacity-0 pointer-events-none">
+            <h1 class="text-lg font-bold mb-1">Ao infinito e além</h1>
+            <p class="text-sm text-[#D8D6E8]">Role para cima ou deslize para subir!</p>
+        </div>
+
+        <div id="objects-world" class="absolute inset-0 pointer-events-none z-20"></div>
+
+        <div class="absolute bottom-6 right-6 z-40 flex flex-col gap-3">
+            <button id="btn-up" class="glass-panel text-white p-3 rounded-full hover:bg-[#74758A] active:scale-95 transition-all shadow-lg pointer-events-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
+            </button>
+            <button id="btn-down" class="glass-panel text-white p-3 rounded-full hover:bg-[#74758A] active:scale-95 transition-all shadow-lg pointer-events-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+        </div>
+
+        <!-- Botão de Som no canto inferior esquerdo -->
+        <button id="sound-toggle" class="absolute bottom-6 left-6 z-40 glass-panel text-white p-3 rounded-full hover:bg-[#74758A] active:scale-95 transition-all shadow-lg pointer-events-auto flex items-center justify-center w-[50px] h-[50px] text-xl">
+            🔇
+        </button>
+
+        <div id="moon-modal" class="absolute inset-0 z-50 flex items-center justify-center hidden bg-black/80 backdrop-blur-sm">
+            <div class="bg-[#29235E] border border-[#74758A] rounded-2xl p-6 w-11/12 max-w-sm text-center shadow-2xl transform scale-95 opacity-0 transition-all duration-500" id="moon-content">
+                <div class="text-5xl mb-3">🌕</div>
+                <h2 class="text-2xl font-bold text-white mb-2">Você Chegou!</h2>
+                <p class="text-[#D8D6E8] text-sm mb-5">A lua é o limite da nossa viagem. 384.400 km de pura exploração!</p>
+                <button onclick="resetGame()" class="w-full py-2 bg-[#74758A] hover:bg-[#D8D6E8] hover:text-[#29235E] text-white rounded-lg font-bold transition-colors">Voltar para a Terra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Player -->
+    <audio id="bg-music" loop>
+        <source src="https://psiangelooliveira.com.br/wp-content/uploads/2026/05/Starman-game.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Audio Setup
+        const bgMusic = document.getElementById('bg-music');
+        let soundEnabled = false;
+
+        const soundToggle = document.getElementById('sound-toggle');
+        soundToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            soundEnabled = !soundEnabled;
+            soundToggle.textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) {
+                bgMusic.play();
+            } else {
+                bgMusic.pause();
+            }
+        });
+
+        const startScreen = document.getElementById('start-screen');
+        const instructionsBox = document.getElementById('instructions');
+        
+        startScreen.addEventListener('click', () => {
+            startScreen.style.display = 'none';
+            instructionsBox.style.opacity = '1';
+            if (soundEnabled) {
+                bgMusic.play();
+            }
+        });
+
+        // Game Data & Logic
+        const milestones = [
+            { alt: 0, title: "Térreo", desc: "Aqui é onde a jornada começa.", icon: "🌱", image: "" },
+            { alt: 2, title: "Avestruz", desc: "A ave mais alta do mundo.", icon: `<svg viewBox="0 0 32 32" fill="currentColor"><ellipse cx="16" cy="20" rx="7" ry="5"/><path d="M20 18q4-8 4-12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="24" cy="5" r="2.5"/><path d="M26 4l3 1-3 1z"/><path d="M14 24v7M18 24l2 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`, image: "" },
+            { alt: 5.5, title: "Girafa", desc: "O animal terrestre mais alto.", icon: "🦒", image: "" },
+            { alt: 15, title: "Poste de luz", desc: "Altura média de um poste urbano.", icon: "💡", image: "" },
+            { alt: 30, title: "Baleia Azul", desc: "Comprimento do maior animal existente.", icon: "🐋", image: "" },
+            { alt: 38, title: "Cristo Redentor", desc: "Cartão-postal do Rio de Janeiro.", icon: `<svg viewBox="0 0 32 32" fill="currentColor"><rect x="12" y="24" width="8" height="6"/><path d="M14 8h4v16h-4z"/><path d="M4 10h24v4H4z"/><path d="M16 4a3 3 0 100 6 3 3 0 000-6z"/></svg>`, image: "" },
+            { alt: 93, title: "Estátua da Liberdade", desc: "Um presente da França aos EUA.", icon: "🗽", image: "" },
+            { alt: 139, title: "Pirâmide de Gizé", desc: "A mais antiga das Sete Maravilhas.", icon: "🔺", image: "" },
+            { alt: 170, title: "Concórdia Corporate", desc: "O maior edifício de Minas Gerais.", icon: "🏢", image: "" },
+            { alt: 300, title: "Torre Eiffel", desc: "O marco mais famoso de Paris.", icon: "🗼", image: "" },
+            { alt: 828, title: "Burj Khalifa", desc: "O prédio mais alto do mundo.", icon: "🏙️", image: "" },
+            { alt: 1000, title: "Nuvens cumulus", desc: "Nuvens fofas parecidas com algodão.", icon: "☁️", image: "" },
+            { alt: 1179, title: "Ouro Preto", desc: "Altitude da mais bela cidade histórica mineira.", icon: "⛪", image: "" },
+            { alt: 1538, title: "Serra do Curral", desc: "A bela moldura natural de Belo Horizonte.", icon: "⛰️", image: "" },
+            { alt: 2500, title: "Condor-dos-Andes", desc: "Pode voar a esta altitude impressionante.", icon: "🦅", image: "" },
+            { alt: 2995, title: "Pico da Neblina", desc: "O ponto natural mais alto do Brasil.", icon: "🏔️", image: "" },
+            { alt: 3776, title: "Monte Fuji", desc: "A montanha mais alta do Japão.", icon: "🗻", image: "" },
+            { alt: 8848, title: "Monte Everest", desc: "O ponto mais alto da Terra.", icon: "🏔️", image: "" },
+            { alt: 10500, title: "Avião comercial", desc: "Altitude média típica.", icon: "✈️", image: "" },
+            { alt: 20000, title: "Fim da Biosfera", desc: "Quase não há vida acima deste ponto.", icon: "🧬", image: "" },
+            { alt: 39045, title: "Felix Baumgartner", desc: "Salto livre da estratosfera (2012).", icon: "🪂", image: "" },
+            { alt: 80000, title: "Meteoros", desc: "A maioria queima ao entrar na atmosfera aqui.", icon: "🌠", image: "" },
+            { alt: 100000, title: "Linha de Kármán", desc: "A fronteira oficial do espaço!", icon: "🌌", image: "" },
+            { alt: 150000, title: "Auroras Boreais", desc: "Luzes polares ocorrem nestas altitudes.", icon: "✨", image: "" },
+            { alt: 408000, title: "Estação espacial", desc: "Dá uma volta na Terra a cada 90 minutos.", icon: "🛰️", image: "" },
+            { alt: 600000, title: "Telescópio Hubble", desc: "Observando o universo desde 1990.", icon: "🔭", image: "" },
+            { alt: 752000, title: "Satélite Amazônia-1", desc: "1º satélite de observação da Terra 100% brasileiro.", icon: "🇧🇷", image: "" },
+            { alt: 2000000, title: "Exosfera", desc: "A última camada da atmosfera da Terra.", icon: "🌍", image: "" },
+            { alt: 35786000, title: "Satélites geostacionários", desc: "Acompanham a rotação da Terra.", icon: "📡", image: "" },
+            { alt: 384400000, title: "A lua", desc: "Nosso vizinho celestial mais próximo.", icon: "🌕", image: "" }
+        ];
+
+        // Adicionado um array de degradê com a cor do Topo e a cor da Base (Bottom)
+        const keyframes = [
+            { vy: 0,     alt: 0,         topBg: [41, 35, 94],  bottomBg: [60, 65, 100] },
+            { vy: 2500,  alt: 100,       topBg: [30, 25, 70],  bottomBg: [41, 35, 94] }, 
+            { vy: 6250,  alt: 1000,      topBg: [20, 15, 50],  bottomBg: [30, 25, 70] }, 
+            { vy: 12500, alt: 10000,     topBg: [10, 8, 30],   bottomBg: [20, 15, 50] },  
+            { vy: 18750, alt: 40000,     topBg: [5, 4, 15],    bottomBg: [10, 8, 30] },   
+            { vy: 25000, alt: 100000,    topBg: [0, 0, 0],     bottomBg: [5, 4, 15] },     
+            { vy: 31250, alt: 400000,    topBg: [0, 0, 0],     bottomBg: [0, 0, 0] },      
+            { vy: 37500, alt: 2000000,   topBg: [0, 0, 0],     bottomBg: [0, 0, 0] },
+            { vy: 43750, alt: 35786000,  topBg: [0, 0, 0],     bottomBg: [0, 0, 0] },
+            { vy: 50000, alt: 384400000, topBg: [0, 0, 0],     bottomBg: [0, 0, 0] }       
+        ];
+
+        let currentVy = 0;
+        let targetVy = 0;
+        const MAX_VY = 50000;
+        let isAutoScrolling = 0;
+        
+        const gameContainer = document.getElementById('game-container');
+        const objectsWorld = document.getElementById('objects-world');
+        const altitudeDisplay = document.getElementById('altitude-display');
+        
+        function getAltAndColor(vy) {
+            if (vy <= keyframes[0].vy) return { alt: keyframes[0].alt, topBg: keyframes[0].topBg, bottomBg: keyframes[0].bottomBg };
+            if (vy >= keyframes[keyframes.length - 1].vy) return { alt: keyframes[keyframes.length - 1].alt, topBg: keyframes[keyframes.length - 1].topBg, bottomBg: keyframes[keyframes.length - 1].bottomBg };
+
+            for (let i = 0; i < keyframes.length - 1; i++) {
+                let k1 = keyframes[i];
+                let k2 = keyframes[i + 1];
+                if (vy >= k1.vy && vy <= k2.vy) {
+                    let t = (vy - k1.vy) / (k2.vy - k1.vy);
+                    let alt = k1.alt + t * (k2.alt - k1.alt);
+                    
+                    let tr = Math.round(k1.topBg[0] + t * (k2.topBg[0] - k1.topBg[0]));
+                    let tg = Math.round(k1.topBg[1] + t * (k2.topBg[1] - k1.topBg[1]));
+                    let tb = Math.round(k1.topBg[2] + t * (k2.topBg[2] - k1.topBg[2]));
+                    
+                    let br = Math.round(k1.bottomBg[0] + t * (k2.bottomBg[0] - k1.bottomBg[0]));
+                    let bg = Math.round(k1.bottomBg[1] + t * (k2.bottomBg[1] - k1.bottomBg[1]));
+                    let bb = Math.round(k1.bottomBg[2] + t * (k2.bottomBg[2] - k1.bottomBg[2]));
+                    
+                    return { alt, topBg: [tr, tg, tb], bottomBg: [br, bg, bb] };
+                }
+            }
+        }
+
+        function calculateObjectVys() {
+            milestones.forEach((m, index) => {
+                if (m.alt <= keyframes[0].alt) { m.vy = keyframes[0].vy; }
+                else if (m.alt >= keyframes[keyframes.length - 1].alt) { m.vy = keyframes[keyframes.length - 1].vy; }
+                else {
+                    for (let i = 0; i < keyframes.length - 1; i++) {
+                        let k1 = keyframes[i];
+                        let k2 = keyframes[i + 1];
+                        if (m.alt >= k1.alt && m.alt <= k2.alt) {
+                            let t = (m.alt - k1.alt) / (k2.alt - k1.alt);
+                            m.vy = k1.vy + t * (k2.vy - k1.vy);
+                            break;
+                        }
+                    }
+                }
+                m.isLeft = index % 2 === 0;
+            });
+        }
+
+        function initWorld() {
+            calculateObjectVys();
+
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 150; i++) {
+                let star = document.createElement('div');
+                star.className = 'star';
+                let size = Math.random() * 2 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                starsContainer.appendChild(star);
+            }
+
+            milestones.forEach(m => {
+                let el = document.createElement('div');
+                el.className = 'milestone-container';
+                
+                let alignClass = m.isLeft ? 'milestone-left' : 'milestone-right';
+                let flexDir = m.isLeft ? 'flex-row-reverse' : 'flex-row';
+                let textAlign = m.isLeft ? 'text-right' : 'text-left';
+                let connectorPos = m.isLeft ? 'connector-left' : 'connector-right';
+
+                let visualElement = '';
+                if (m.image && m.image.trim() !== "") {
+                    visualElement = `<img src="${m.image}" alt="${m.title}" class="custom-img-icon" />`;
+                } else if (m.icon.includes('<svg')) {
+                    visualElement = `<div class="custom-img-icon text-white drop-shadow-md flex items-center justify-center">${m.icon}</div>`;
+                } else {
+                    visualElement = `<div class="emoji-icon">${m.icon}</div>`;
+                }
+
+                el.innerHTML = `
+                    <div class="milestone-card ${alignClass} ${flexDir}">
+                        ${visualElement}
+                        <div class="${textAlign}">
+                            <div class="font-bold text-sm md:text-base leading-tight text-white">${m.title}</div>
+                            <div class="text-[10px] md:text-xs text-[#D8D6E8] mt-1">${m.desc}</div>
+                            <div class="text-[10px] md:text-xs font-semibold text-[#FFFFFF] opacity-70 mt-2">${formatAlt(m.alt)}</div>
+                        </div>
+                        <div class="connector ${connectorPos}"></div>
+                    </div>
+                `;
+                objectsWorld.appendChild(el);
+                m.element = el;
+            });
+        }
+
+        function formatAlt(meters) {
+            if (meters < 1000) {
+                return `${Math.floor(meters)} m`;
+            } else {
+                let km = meters / 1000;
+                return `${km.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km`;
+            }
+        }
+
+        function showMoonModal() {
+            const modal = document.getElementById('moon-modal');
+            const content = document.getElementById('moon-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 50);
+        }
+
+        function resetGame() {
+            const modal = document.getElementById('moon-modal');
+            const content = document.getElementById('moon-content');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                targetVy = 0;
+            }, 500);
+        }
+
+        gameContainer.addEventListener('wheel', (e) => {
+            if (instructionsBox.style.opacity !== '0') instructionsBox.style.opacity = '0';
+            let delta = e.deltaY;
+            targetVy += delta * 1.5;
+            if (targetVy < 0) targetVy = 0;
+            if (targetVy > MAX_VY) targetVy = MAX_VY;
+        }, { passive: false });
+
+        let lastTouchY = 0;
+        gameContainer.addEventListener('touchstart', (e) => {
+            if (instructionsBox.style.opacity !== '0') instructionsBox.style.opacity = '0';
+            lastTouchY = e.touches[0].clientY;
+        }, { passive: true });
+
+        gameContainer.addEventListener('touchmove', (e) => {
+            let touchY = e.touches[0].clientY;
+            let delta = lastTouchY - touchY;
+            targetVy += delta * 2;
+            lastTouchY = touchY;
+
+            if (targetVy < 0) targetVy = 0;
+            if (targetVy > MAX_VY) targetVy = MAX_VY;
+        }, { passive: true });
+
+        window.addEventListener('keydown', (e) => {
+            if (startScreen.style.display !== 'none') return;
+            if (instructionsBox.style.opacity !== '0') instructionsBox.style.opacity = '0';
+            if (e.key === 'ArrowUp') targetVy += 300;
+            if (e.key === 'ArrowDown') targetVy -= 300;
+            if (e.key === 'PageUp') targetVy += 1000;
+            if (e.key === 'PageDown') targetVy -= 1000;
+            
+            if (targetVy < 0) targetVy = 0;
+            if (targetVy > MAX_VY) targetVy = MAX_VY;
+        });
+
+        const btnUp = document.getElementById('btn-up');
+        const btnDown = document.getElementById('btn-down');
+
+        btnUp.addEventListener('mousedown', () => { isAutoScrolling = 1; instructionsBox.style.opacity = '0'; });
+        btnUp.addEventListener('touchstart', () => { isAutoScrolling = 1; instructionsBox.style.opacity = '0'; });
+        btnDown.addEventListener('mousedown', () => { isAutoScrolling = -1; });
+        btnDown.addEventListener('touchstart', () => { isAutoScrolling = -1; });
+        
+        window.addEventListener('mouseup', () => { isAutoScrolling = 0; });
+        window.addEventListener('touchend', () => { isAutoScrolling = 0; });
+
+        let modalShown = false;
+
+        function update() {
+            if (isAutoScrolling !== 0) {
+                targetVy += isAutoScrolling * 150;
+                if (targetVy < 0) targetVy = 0;
+                if (targetVy > MAX_VY) targetVy = MAX_VY;
+            }
+
+            currentVy += (targetVy - currentVy) * 0.08;
+            let { alt, topBg, bottomBg } = getAltAndColor(currentVy);
+
+            gameContainer.style.background = `linear-gradient(to bottom, rgb(${topBg[0]}, ${topBg[1]}, ${topBg[2]}), rgb(${bottomBg[0]}, ${bottomBg[1]}, ${bottomBg[2]}))`;
+            altitudeDisplay.textContent = formatAlt(alt);
+
+            let starOpacity = Math.min(1, Math.max(0, (currentVy - 15000) / 10000));
+            document.getElementById('stars').style.opacity = starOpacity;
+
+            const windowCenter = gameContainer.clientHeight / 2;
+            milestones.forEach(m => {
+                let distance = m.vy - currentVy;
+                // Ajuste visual para que o card cruze com o astronauta (que está em 60% da altura)
+                let screenY = (gameContainer.clientHeight * 0.6) - distance;
+
+                if (screenY < -300 || screenY > gameContainer.clientHeight + 300) {
+                    m.element.style.display = 'none';
+                } else {
+                    m.element.style.display = 'flex';
+                    m.element.style.top = `${screenY}px`;
+                }
+            });
+
+            if (currentVy > MAX_VY - 50 && !modalShown) {
+                modalShown = true;
+                showMoonModal();
+            } else if (currentVy < MAX_VY - 1000 && modalShown) {
+                modalShown = false;
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        initWorld();
+        update();
+
+    </script>
+</body>
+</html>
