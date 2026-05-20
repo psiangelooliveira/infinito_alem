@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Ao infinito e além</title>
+    <title>Elevador do Espaço</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
@@ -203,8 +203,13 @@
             <div id="altitude-display" class="text-xl md:text-3xl font-extrabold tracking-tight">0 m</div>
         </div>
 
+        <!-- Nova Logo no Topo à Direita -->
+        <div class="absolute top-6 right-6 z-40 w-14 h-14 md:w-16 md:h-16 rounded-full shadow-xl glass-panel flex items-center justify-center p-1 pointer-events-none">
+            <img src="https://psiangelooliveira.com.br/wp-content/uploads/2026/05/Logo_moeda.png" alt="Logo Moeda" class="w-full h-full object-contain rounded-full">
+        </div>
+
         <div id="instructions" class="absolute top-1/3 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-40 glass-panel rounded-xl p-4 text-white text-center transition-opacity duration-500 w-3/4 opacity-0 pointer-events-none">
-            <h1 class="text-lg font-bold mb-1">Ao infinito e além</h1>
+            <h1 class="text-lg font-bold mb-1">Elevador do Espaço</h1>
             <p class="text-sm text-[#D8D6E8]">Role para cima ou deslize para subir!</p>
         </div>
 
@@ -228,7 +233,7 @@
             <div class="bg-[#29235E] border border-[#74758A] rounded-2xl p-6 w-11/12 max-w-sm text-center shadow-2xl transform scale-95 opacity-0 transition-all duration-500" id="moon-content">
                 <div class="text-5xl mb-3">🌕</div>
                 <h2 class="text-2xl font-bold text-white mb-2">Você Chegou!</h2>
-                <p class="text-[#D8D6E8] text-sm mb-5">A lua é o limite da nossa viagem. 384.400 km de pura exploração!</p>
+                <p class="text-[#D8D6E8] text-sm mb-5">A Lua é o limite da nossa viagem. 384.400 km de pura exploração!</p>
                 <button onclick="resetGame()" class="w-full py-2 bg-[#74758A] hover:bg-[#D8D6E8] hover:text-[#29235E] text-white rounded-lg font-bold transition-colors">Voltar para a Terra</button>
             </div>
         </div>
@@ -269,10 +274,10 @@
 
         // Game Data & Logic
         const milestones = [
-            { alt: 0, title: "Térreo", desc: "Aqui é onde a jornada começa.", icon: "🌱", image: "" },
+            { alt: 0, title: "Térreo", desc: "Onde a jornada começa.", icon: "🌱", image: "" },
             { alt: 2, title: "Avestruz", desc: "A ave mais alta do mundo.", icon: `<svg viewBox="0 0 32 32" fill="currentColor"><ellipse cx="16" cy="20" rx="7" ry="5"/><path d="M20 18q4-8 4-12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="24" cy="5" r="2.5"/><path d="M26 4l3 1-3 1z"/><path d="M14 24v7M18 24l2 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`, image: "" },
             { alt: 5.5, title: "Girafa", desc: "O animal terrestre mais alto.", icon: "🦒", image: "" },
-            { alt: 15, title: "Poste de luz", desc: "Altura média de um poste urbano.", icon: "💡", image: "" },
+            { alt: 15, title: "Poste de Luz", desc: "Altura média de um poste urbano.", icon: "💡", image: "" },
             { alt: 30, title: "Baleia Azul", desc: "Comprimento do maior animal existente.", icon: "🐋", image: "" },
             { alt: 38, title: "Cristo Redentor", desc: "Cartão-postal do Rio de Janeiro.", icon: `<svg viewBox="0 0 32 32" fill="currentColor"><rect x="12" y="24" width="8" height="6"/><path d="M14 8h4v16h-4z"/><path d="M4 10h24v4H4z"/><path d="M16 4a3 3 0 100 6 3 3 0 000-6z"/></svg>`, image: "" },
             { alt: 93, title: "Estátua da Liberdade", desc: "Um presente da França aos EUA.", icon: "🗽", image: "" },
@@ -280,25 +285,25 @@
             { alt: 170, title: "Concórdia Corporate", desc: "O maior edifício de Minas Gerais.", icon: "🏢", image: "" },
             { alt: 300, title: "Torre Eiffel", desc: "O marco mais famoso de Paris.", icon: "🗼", image: "" },
             { alt: 828, title: "Burj Khalifa", desc: "O prédio mais alto do mundo.", icon: "🏙️", image: "" },
-            { alt: 1000, title: "Nuvens cumulus", desc: "Nuvens fofas parecidas com algodão.", icon: "☁️", image: "" },
-            { alt: 1179, title: "Ouro Preto", desc: "Altitude da mais bela cidade histórica mineira.", icon: "⛪", image: "" },
+            { alt: 1000, title: "Nuvens Cumulus", desc: "Nuvens fofas parecidas com algodão.", icon: "☁️", image: "" },
+            { alt: 1179, title: "Ouro Preto", desc: "Altitude da famosa cidade histórica mineira.", icon: "⛪", image: "" },
             { alt: 1538, title: "Serra do Curral", desc: "A bela moldura natural de Belo Horizonte.", icon: "⛰️", image: "" },
             { alt: 2500, title: "Condor-dos-Andes", desc: "Pode voar a esta altitude impressionante.", icon: "🦅", image: "" },
             { alt: 2995, title: "Pico da Neblina", desc: "O ponto natural mais alto do Brasil.", icon: "🏔️", image: "" },
             { alt: 3776, title: "Monte Fuji", desc: "A montanha mais alta do Japão.", icon: "🗻", image: "" },
             { alt: 8848, title: "Monte Everest", desc: "O ponto mais alto da Terra.", icon: "🏔️", image: "" },
-            { alt: 10500, title: "Avião comercial", desc: "Altitude média típica.", icon: "✈️", image: "" },
+            { alt: 10500, title: "Avião Comercial", desc: "Altitude de cruzeiro típica.", icon: "✈️", image: "" },
             { alt: 20000, title: "Fim da Biosfera", desc: "Quase não há vida acima deste ponto.", icon: "🧬", image: "" },
             { alt: 39045, title: "Felix Baumgartner", desc: "Salto livre da estratosfera (2012).", icon: "🪂", image: "" },
             { alt: 80000, title: "Meteoros", desc: "A maioria queima ao entrar na atmosfera aqui.", icon: "🌠", image: "" },
             { alt: 100000, title: "Linha de Kármán", desc: "A fronteira oficial do espaço!", icon: "🌌", image: "" },
             { alt: 150000, title: "Auroras Boreais", desc: "Luzes polares ocorrem nestas altitudes.", icon: "✨", image: "" },
-            { alt: 408000, title: "Estação espacial", desc: "Dá uma volta na Terra a cada 90 minutos.", icon: "🛰️", image: "" },
+            { alt: 408000, title: "Estação Espacial", desc: "Dá uma volta na Terra a cada 90 minutos.", icon: "🛰️", image: "" },
             { alt: 600000, title: "Telescópio Hubble", desc: "Observando o universo desde 1990.", icon: "🔭", image: "" },
             { alt: 752000, title: "Satélite Amazônia-1", desc: "1º satélite de observação da Terra 100% brasileiro.", icon: "🇧🇷", image: "" },
             { alt: 2000000, title: "Exosfera", desc: "A última camada da atmosfera da Terra.", icon: "🌍", image: "" },
-            { alt: 35786000, title: "Satélites geostacionários", desc: "Acompanham a rotação da Terra.", icon: "📡", image: "" },
-            { alt: 384400000, title: "A lua", desc: "Nosso vizinho celestial mais próximo.", icon: "🌕", image: "" }
+            { alt: 35786000, title: "Satélites Geostacionários", desc: "Acompanham a rotação da Terra.", icon: "📡", image: "" },
+            { alt: 384400000, title: "A Lua", desc: "Nosso vizinho celestial mais próximo.", icon: "🌕", image: "" }
         ];
 
         // Adicionado um array de degradê com a cor do Topo e a cor da Base (Bottom)
